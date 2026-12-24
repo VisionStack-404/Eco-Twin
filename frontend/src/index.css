@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --eco-cream: #F8F2E8;
+  --eco-sand: #E9DCC9;
+  --eco-forest: #477A35;
+  --eco-olive: #34451B;
+  --eco-brown: #512A0C;
+  --eco-charcoal: #292820;
 }
 
 body {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #020617;
-  color: #f1f5f9;
+  background-color: #F8F2E8;
+  color: #292820;
 }
