@@ -639,3 +639,15 @@ We aim to explore how artificial intelligence, digital twin technology and envir
 <p align="center">
   <strong>Built with Innovation. Driven by Intelligence. Designed for Sustainability.</strong>
 </p>
+
+
+---
+
+## Data Architecture & Backend Foundation
+
+EcoTwin's backend data architecture is implemented under `backend/` with shared schemas in `shared/` and technical documentation in `docs/`:
+
+- **Database**: PostgreSQL + PostGIS (with SQLite fallback for unit testing) across 58 normalized tables covering User Management, Data Sources, Traffic Infrastructure, Traffic Observations, Model 1 (Traffic Intelligence & PPO RL), Model 2 (Environmental Intelligence), Simulation Management, Analytics & Reporting, and Subscriptions.
+- **Data Contracts & Ingestion**: Standardized Pydantic v2 `UnifiedObservationContract` supporting JSON, CSV, GeoJSON, and SUMO/TraCI adapters with UTC timestamp normalization, metric unit conversion, duplicate detection, and data-quality scoring.
+- **API & Real-Time**: FastAPI v1 routers (`/api/v1/*`) and WebSocket streams (`/ws/traffic`, `/ws/environment`).
+- **Documentation**: See [System Architecture](docs/architecture/system_architecture.md), [Database Schema](docs/database/database_schema.md), [Data Dictionary](docs/data_dictionary/data_dictionary.md), and [API Contracts](docs/api/api_contracts.md).

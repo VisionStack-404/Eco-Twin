@@ -1,0 +1,27 @@
+{
+  "source_id": "SRC-001",
+  "organization_id": "ORG-001",
+  "location": {
+    "latitude": 17.385,
+    "longitude": 78.486
+  },
+  "traffic": {
+    "vehicle_count": 120,
+    "average_speed": 32.5,
+    "queue_length": 18.0,
+    "waiting_time": 45.0
+  },
+  "environment": {
+    "co2": null,
+    "nox": null,
+    "pm25": null,
+    "pm10": null
+  },
+  "metadata": {
+    "source_type": "external_sensor",
+    "data_status": "observed",
+    "confidence": 0.95,
+    "timestamp": "2026-12-24T10:00:00Z",
+    "unit_system": "metric"
+  }
+}
