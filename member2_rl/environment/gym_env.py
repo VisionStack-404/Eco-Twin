@@ -47,7 +47,11 @@ class EcoTwinEnv(gym.Env):
 
         self.adapter = adapter
         self.max_episode_steps = max_episode_steps
+
+        # Episode tracking.
         self.current_step = 0
+        self.episode_return = 0.0
+        self.episode_done = False
 
         # Action 0: North-South green.
         # Action 1: East-West green.
@@ -107,22 +111,34 @@ class EcoTwinEnv(gym.Env):
         return observation
 
     def _calculate_reward(self, observation):
-        """Calculate reward using waiting time, queue and CO2 penalties."""
+        """
+        Calculate reward using waiting time, queue and CO2 penalties.
+
+        Lower traffic congestion, waiting time and emissions
+        result in a higher reward (closer to zero).
+        """
 
         queue_penalty = float(np.mean(observation[1::4]))
         waiting_penalty = float(np.mean(observation[2::4]))
         co2_penalty = float(np.mean(observation[3::4]))
 
+        weighted_waiting_penalty = 0.4 * waiting_penalty
+        weighted_queue_penalty = 0.3 * queue_penalty
+        weighted_co2_penalty = 0.3 * co2_penalty
+
         reward = -(
-            0.4 * waiting_penalty
-            + 0.3 * queue_penalty
-            + 0.3 * co2_penalty
+            weighted_waiting_penalty
+            + weighted_queue_penalty
+            + weighted_co2_penalty
         )
 
         components = {
             "waiting_penalty": waiting_penalty,
             "queue_penalty": queue_penalty,
             "co2_penalty": co2_penalty,
+            "weighted_waiting_penalty": weighted_waiting_penalty,
+            "weighted_queue_penalty": weighted_queue_penalty,
+            "weighted_co2_penalty": weighted_co2_penalty,
         }
 
         return float(reward), components
@@ -133,6 +149,8 @@ class EcoTwinEnv(gym.Env):
         super().reset(seed=seed)
 
         self.current_step = 0
+        self.episode_return = 0.0
+        self.episode_done = False
 
         metrics = self.adapter.reset(seed=seed)
         observation = self._get_observation(metrics)
@@ -140,12 +158,19 @@ class EcoTwinEnv(gym.Env):
         info = {
             "step": self.current_step,
             "traffic_metrics": metrics,
+            "episode_return": self.episode_return,
+            "episode_done": self.episode_done,
         }
 
         return observation, info
 
     def step(self, action):
         """Apply a traffic-light action and advance the simulation."""
+
+        if self.episode_done:
+            raise RuntimeError(
+                "Episode has finished. Call reset() before stepping again."
+            )
 
         if not self.action_space.contains(action):
             raise ValueError(
@@ -160,10 +185,13 @@ class EcoTwinEnv(gym.Env):
         reward, reward_components = self._calculate_reward(observation)
 
         self.current_step += 1
+        self.episode_return += reward
 
         # Fixed-length episode: horizon reached means truncation.
         terminated = False
         truncated = self.current_step >= self.max_episode_steps
+
+        self.episode_done = terminated or truncated
 
         info = {
             "step": self.current_step,
@@ -171,6 +199,8 @@ class EcoTwinEnv(gym.Env):
             "action_meaning": self.ACTION_MEANINGS[selected_action],
             "traffic_metrics": metrics,
             "reward_components": reward_components,
+            "episode_return": self.episode_return,
+            "episode_done": self.episode_done,
         }
 
         return observation, reward, terminated, truncated, info
