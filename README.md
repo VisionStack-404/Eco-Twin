@@ -651,3 +651,23 @@ EcoTwin's backend data architecture is implemented under `backend/` with shared 
 - **Data Contracts & Ingestion**: Standardized Pydantic v2 `UnifiedObservationContract` supporting JSON, CSV, GeoJSON, and SUMO/TraCI adapters with UTC timestamp normalization, metric unit conversion, duplicate detection, and data-quality scoring.
 - **API & Real-Time**: FastAPI v1 routers (`/api/v1/*`) and WebSocket streams (`/ws/traffic`, `/ws/environment`).
 - **Documentation**: See [System Architecture](docs/architecture/system_architecture.md), [Database Schema](docs/database/database_schema.md), [Data Dictionary](docs/data_dictionary/data_dictionary.md), and [API Contracts](docs/api/api_contracts.md).
+
+
+---
+
+## Frontend Application & Local Run Guide
+
+- **UI & Design System**: Built with React, TypeScript, and Tailwind CSS (`frontend/`) using EcoTwin's Warm Cream (`#F8F2E8`), Sand (`#E9DCC9`), Forest Green (`#477A35`), Olive Green (`#34451B`), and Dark Brown (`#512A0C`) palette.
+- **Role-Based Access Control (RBAC)**: Supports **Employee**, **Data Provider**, and **Client / Stakeholder** portals across 11 interactive screens (Auth, Role Selection, Employee Dashboard, Data Sources, Study Area N/S/E/W, 8-Stage Data Pipeline, Model 1 Traffic AI with Dijkstra/A*, Model 2 Environmental Intelligence, Live 3D/2D City Monitoring, Analytics & Reports, and Client Portal).
+
+### Run Locally
+1. **Backend** (from `d:\Eco-twin`):
+   ```powershell
+   python -m uvicorn app.main:app --app-dir backend --reload --port 8000
+   ```
+2. **Frontend** (from `d:\Eco-twin\frontend`):
+   ```powershell
+   npm install
+   npm run dev
+   ```
+   Open `http://127.0.0.1:5173/` in your browser (Swagger API docs at `http://127.0.0.1:8000/docs`).

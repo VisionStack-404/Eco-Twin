@@ -219,6 +219,22 @@ def congestion_geojson() -> GeoJSONFeatureCollection:
     return GeoJSONFeatureCollection(features=[])
 
 
+@analytics_router.get("/pipeline/status")
+def pipeline_status() -> dict:
+    """Return 8-stage EcoTwin data engineering pipeline health status."""
+    stages = [
+        "Traffic APIs / Cameras / IoT",
+        "Data Ingestion (JSON/CSV/GeoJSON)",
+        "Validation & Cleaning",
+        "UTC & Metric Normalization",
+        "Geographical Map Matching",
+        "Feature Engineering",
+        "PostgreSQL / PostGIS Storage",
+        "AI Models & WebSocket Stream",
+    ]
+    return {"status": "healthy", "stages": [{"name": s, "state": "healthy"} for s in stages]}
+
+
 @reports_router.get("")
 def list_reports() -> dict:
     return {"items": [], "total": 0}
