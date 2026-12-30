@@ -4,6 +4,18 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from app.ai.environmental_intelligence.interface import (
+    EnvironmentalIntelligenceInput,
+    EnvironmentalIntelligenceOutput,
+)
+from app.ai.environmental_intelligence.service import BaselineEnvironmentalIntelligenceModel
+from app.ai.traffic_intelligence.interface import (
+    RouteOptimizationInput,
+    RouteOptimizationOutput,
+    TrafficIntelligenceInput,
+    TrafficIntelligenceOutput,
+)
+from app.ai.traffic_intelligence.service import BaselineTrafficIntelligenceModel
 from app.database.session import get_db
 from app.models import (
     City,
@@ -172,6 +184,16 @@ def list_model1_predictions(
     )
 
 
+@model1_router.post("/predict", response_model=TrafficIntelligenceOutput)
+def run_model1_prediction(payload: TrafficIntelligenceInput) -> TrafficIntelligenceOutput:
+    return BaselineTrafficIntelligenceModel().predict_traffic(payload)
+
+
+@model1_router.post("/route", response_model=RouteOptimizationOutput)
+def run_model1_route(payload: RouteOptimizationInput) -> RouteOptimizationOutput:
+    return BaselineTrafficIntelligenceModel().optimize_route(payload)
+
+
 @model2_router.get("/emissions", response_model=PaginatedResponse[dict])
 def list_model2_emissions(
     limit: int = Query(50, ge=1, le=500),
@@ -195,6 +217,13 @@ def list_model2_emissions(
         limit=limit,
         offset=offset,
     )
+
+
+@model2_router.post("/estimate", response_model=EnvironmentalIntelligenceOutput)
+def run_model2_estimate(
+    payload: EnvironmentalIntelligenceInput,
+) -> EnvironmentalIntelligenceOutput:
+    return BaselineEnvironmentalIntelligenceModel().estimate_emissions(payload)
 
 
 @simulations_router.get("/scenarios", response_model=PaginatedResponse[dict])
