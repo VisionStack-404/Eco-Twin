@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.16" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <location netOffset="250.00,250.00" convBoundary="0.00,0.00,500.00,500.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
+
+    <!-- Incoming & Outgoing Edges for N, S, E, W -->
+    <edge id="N_in" from="N_node" to="INT_01" priority="2">
+        <lane id="N_in_0" index="0" speed="13.89" length="240.00" shape="248.40,500.00 248.40,260.00"/>
+    </edge>
+    <edge id="N_out" from="INT_01" to="N_node" priority="2">
+        <lane id="N_out_0" index="0" speed="13.89" length="240.00" shape="251.60,260.00 251.60,500.00"/>
+    </edge>
+    <edge id="S_in" from="S_node" to="INT_01" priority="2">
+        <lane id="S_in_0" index="0" speed="13.89" length="240.00" shape="251.60,0.00 251.60,240.00"/>
+    </edge>
+    <edge id="S_out" from="INT_01" to="S_node" priority="2">
+        <lane id="S_out_0" index="0" speed="13.89" length="240.00" shape="248.40,240.00 248.40,0.00"/>
+    </edge>
+    <edge id="E_in" from="E_node" to="INT_01" priority="2">
+        <lane id="E_in_0" index="0" speed="13.89" length="240.00" shape="500.00,251.60 260.00,251.60"/>
+    </edge>
+    <edge id="E_out" from="INT_01" to="E_node" priority="2">
+        <lane id="E_out_0" index="0" speed="13.89" length="240.00" shape="260.00,248.40 500.00,248.40"/>
+    </edge>
+    <edge id="W_in" from="W_node" to="INT_01" priority="2">
+        <lane id="W_in_0" index="0" speed="13.89" length="240.00" shape="0.00,248.40 240.00,248.40"/>
+    </edge>
+    <edge id="W_out" from="INT_01" to="W_node" priority="2">
+        <lane id="W_out_0" index="0" speed="13.89" length="240.00" shape="240.00,251.60 0.00,251.60"/>
+    </edge>
+
+    <!-- Traffic Light Controller (4-Phase: NS Green, NS Yellow, EW Green, EW Yellow) -->
+    <tlLogic id="TLS_01" type="static" programID="0" offset="0">
+        <phase duration="30" state="GGrr"/>
+        <phase duration="4"  state="yyrr"/>
+        <phase duration="30" state="rrGG"/>
+        <phase duration="4"  state="rryy"/>
+    </tlLogic>
+
+    <!-- Central Signalized Intersection -->
+    <junction id="INT_01" type="traffic_light" x="250.00" y="250.00" incLanes="N_in_0 S_in_0 E_in_0 W_in_0" intLanes="" shape="246.80,260.00 253.20,260.00 260.00,253.20 260.00,246.80 253.20,240.00 246.80,240.00 240.00,246.80 240.00,253.20"/>
+    <junction id="N_node" type="dead_end" x="250.00" y="500.00" incLanes="N_out_0" intLanes="" shape="250.00,500.00 253.20,500.00 250.00,500.00"/>
+    <junction id="S_node" type="dead_end" x="250.00" y="0.00" incLanes="S_out_0" intLanes="" shape="250.00,0.00 246.80,0.00 250.00,0.00"/>
+    <junction id="E_node" type="dead_end" x="500.00" y="250.00" incLanes="E_out_0" intLanes="" shape="500.00,250.00 500.00,246.80 500.00,250.00"/>
+    <junction id="W_node" type="dead_end" x="0.00" y="250.00" incLanes="W_out_0" intLanes="" shape="0.00,250.00 0.00,253.20 0.00,250.00"/>
+
+    <!-- Connections controlled by TLS_01 (linkIndex 0=N, 1=S, 2=E, 3=W) -->
+    <connection from="N_in" to="S_out" fromLane="0" toLane="0" tl="TLS_01" linkIndex="0" dir="s" state="O"/>
+    <connection from="S_in" to="N_out" fromLane="0" toLane="0" tl="TLS_01" linkIndex="1" dir="s" state="O"/>
+    <connection from="E_in" to="W_out" fromLane="0" toLane="0" tl="TLS_01" linkIndex="2" dir="s" state="O"/>
+    <connection from="W_in" to="E_out" fromLane="0" toLane="0" tl="TLS_01" linkIndex="3" dir="s" state="O"/>
+</net>
