@@ -123,3 +123,17 @@ def test_model_1_and_model_2_and_pipeline_endpoints(client: TestClient) -> None:
     pipe_resp = client.get("/api/v1/analytics/pipeline/status")
     assert pipe_resp.status_code == 200
     assert len(pipe_resp.json()["stages"]) == 8
+
+
+def test_model_1_rl_action_endpoint(client: TestClient) -> None:
+    rl_resp = client.post(
+        "/api/v1/model-1/rl-action",
+        json={
+            "intersection_id": "INT_01",
+            "step_index": 5,
+            "state_vector": [4.0, 2.0, 1.0, 0.0, 0.0],
+        },
+    )
+    assert rl_resp.status_code == 200
+    assert rl_resp.json()["action_code"] == 3
+    assert rl_resp.json()["model_version"] == "1.0.0-baseline"

@@ -10,6 +10,8 @@ from app.ai.environmental_intelligence.interface import (
 )
 from app.ai.environmental_intelligence.service import BaselineEnvironmentalIntelligenceModel
 from app.ai.traffic_intelligence.interface import (
+    RLStepInput,
+    RLStepOutput,
     RouteOptimizationInput,
     RouteOptimizationOutput,
     TrafficIntelligenceInput,
@@ -192,6 +194,11 @@ def run_model1_prediction(payload: TrafficIntelligenceInput) -> TrafficIntellige
 @model1_router.post("/route", response_model=RouteOptimizationOutput)
 def run_model1_route(payload: RouteOptimizationInput) -> RouteOptimizationOutput:
     return BaselineTrafficIntelligenceModel().optimize_route(payload)
+
+
+@model1_router.post("/rl-action", response_model=RLStepOutput)
+def run_model1_rl_action(payload: RLStepInput) -> RLStepOutput:
+    return BaselineTrafficIntelligenceModel().select_rl_action(payload)
 
 
 @model2_router.get("/emissions", response_model=PaginatedResponse[dict])
